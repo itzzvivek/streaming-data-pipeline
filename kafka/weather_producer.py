@@ -26,7 +26,7 @@ def fetch_weather_data(city, lat, lon):
 
     response = requests.get(url).json()
     weather = response.get('current_weather', {})
-    return {
+    return {    
         "city": city,
         "temperature": weather.get('temperature'),
         "windspeed": weather.get('windspeed'),
