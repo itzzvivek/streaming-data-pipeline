@@ -19,7 +19,7 @@ schema = StructType() \
 df = spark.readStream \
     .format("kafka") \
     .option("kafka.bootstrap.servers", "localhost:9092") \
-    .option("subscribe", "weather_stream") \
+    .option("subscribe", "weather_data") \
     .load()
 
 parsed_df = df.select(from_json(col("value").cast("string"), schema).alias("data")).select("data.*")

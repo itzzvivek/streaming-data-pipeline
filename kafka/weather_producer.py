@@ -15,7 +15,7 @@ CITIES = {
     "Delhi": (28.6139, 77.2090),
     "Mumbai": (19.0760, 72.8777),
     "Bangalore": (12.9716, 77.5946),
-    "Madhya Pradesh": (22.9734, 78.6569),
+    "Madhya Pradesh": (22.9734, 78.6569)
 }
 
 def fetch_weather_data(city, lat, lon):
