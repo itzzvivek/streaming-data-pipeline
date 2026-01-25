@@ -24,10 +24,19 @@ df = spark.readStream \
 
 parsed_df = df.select(from_json(col("value").cast("string"), schema).alias("data")).select("data.*")
 
+# query = parsed_df.writeStream \
+#     .format("delta") \
+#     .outputMode("append") \
+#     .option("checkpointLocation", "/tmp/checkpoints/weather_streaming") \
+#     .start("data/delta/weather")
+
 query = parsed_df.writeStream \
     .format("delta") \
     .outputMode("append") \
-    .option("checkpointLocation", "/tmp/checkpoints/weather_streaming") \
-    .start("data/delta/weather")
+    .option("checkpointLocation", "s3a://weather-data/checkpoints/weather") \
+    .start("s3a://weather-data/delta/weather")
+
+query.awaitTermination()
+
 
 query.awaitTermination()
