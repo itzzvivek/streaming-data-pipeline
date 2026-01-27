@@ -37,6 +37,3 @@ query = parsed_df.writeStream \
     .start("s3a://weather-data/delta/weather")
 
 query.awaitTermination()
-
-
-query.awaitTermination()
